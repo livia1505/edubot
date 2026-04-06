@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduBot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">EduBot</div>
+    <div class="menu">
+        <a href="/edubot">Chat</a>
+        <a href="/compare">Compare</a>
+        <a href="/profile">Profile</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="profile-wrapper">
+
+    <div class="profile-card">
+        <div class="profile-avatar">👤</div>
+        <h2>{{ user[1] }}</h2>
+        <p class="profile-email">📧 {{ user[2] }}</p>
+
+        <div class="profile-details">
+            <div class="profile-item">
+                <span class="label">Name</span>
+                <span class="value">{{ user[1] }}</span>
+            </div>
+            <div class="profile-item">
+                <span class="label">Email</span>
+                <span class="value">{{ user[2] }}</span>
+            </div>
+            <div class="profile-item">
+                <span class="label">Account ID</span>
+                <span class="value">#{{ user[0] }}</span>
+            </div>
+        </div>
+
+       <div class="profile-actions">
+    <a href="/history" class="profile-btn">💬 Chat History</a>
+    <a href="/edubot" class="profile-btn">🤖 Go to Chat</a>
+    <a href="/compare" class="profile-btn">📊 Compare Colleges</a>
+    <a href="/logout" class="profile-btn logout">🚪 Logout</a>
+</div>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,767 @@
+/* ================================
+   RESET & BASE
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #6a5acd, #8a2be2);
+    color: white;
+    min-height: 100vh;
+}
+
+/* ================================
+   NAVBAR
+================================ */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: rgba(0,0,0,0.2);
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.navbar .logo {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.navbar .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+/* ================================
+   HERO
+================================ */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 20px;
+}
+
+.hero .btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: white;
+    color: purple;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.hero .btn:hover {
+    background: #f0e6ff;
+}
+
+/* ================================
+   LOGIN OVERLAY & TAB SWITCHING
+================================ */
+.login-overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    padding: 20px;
+}
+
+.login-box {
+    background: white;
+    color: black;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+}
+
+.login-box h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.login-box p {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+#loginTab, #signupTab {
+    display: none;
+}
+
+.auth-tabs {
+    display: flex;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #eee;
+}
+
+.auth-tabs label {
+    flex: 1;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #aaa;
+    transition: all 0.2s;
+    font-size: 14px;
+}
+
+#loginTab:checked ~ .auth-tabs label[for="loginTab"],
+#signupTab:checked ~ .auth-tabs label[for="signupTab"] {
+    color: purple;
+    border-bottom: 2px solid purple;
+}
+
+.auth-form {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#loginTab:checked ~ .login-form,
+#signupTab:checked ~ .signup-form {
+    display: flex;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.auth-form button {
+    width: 100%;
+    padding: 11px;
+    background: purple;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+
+.auth-form button:hover {
+    background: #5a0080;
+}
+
+/* ================================
+   FEATURES
+================================ */
+.features {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.card {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    width: 200px;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 13px;
+    color: #666;
+}
+
+/* ================================
+   CONTACT
+================================ */
+.contact {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+.contact input,
+.contact textarea {
+    display: block;
+    width: 90%;
+    max-width: 500px;
+    padding: 10px 14px;
+    margin: 10px auto;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.contact button {
+    padding: 10px 28px;
+    background: white;
+    color: purple;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* ================================
+   FOOTER
+================================ */
+.footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* ================================
+   CHAT UI
+================================ */
+.chat-wrapper {
+    width: 95%;
+    max-width: 480px;
+    margin: 20px auto;
+    background: white;
+    color: black;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+}
+
+.chat-header {
+    background: purple;
+    color: white;
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chat-header small {
+    font-size: 11px;
+    opacity: 0.85;
+    display: block;
+}
+
+.chat-header div:last-child {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.logout-btn {
+    color: white;
+    font-size: 12px;
+    text-decoration: none;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+.logout-btn:hover {
+    background: rgba(255,255,255,0.35);
+}
+
+.college-select {
+    background: #f0e6ff;
+    padding: 8px;
+    text-align: center;
+}
+
+.college-select form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.college-select button {
+    padding: 6px 12px;
+    background: purple;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.college-select button:hover {
+    background: #5a0080;
+}
+
+.chat-box {
+    height: 340px;
+    overflow-y: auto;
+    padding: 10px;
+    background: #f5f5f5;
+}
+
+/* MESSAGE ROWS */
+.msg-row {
+    display: flex;
+    align-items: flex-end;
+    margin: 8px 5px;
+}
+
+.user-row {
+    justify-content: flex-end;
+}
+
+.bot-row {
+    justify-content: flex-start;
+}
+
+.avatar {
+    font-size: 18px;
+    margin: 0 5px;
+    flex-shrink: 0;
+}
+
+.msg {
+    padding: 10px 14px;
+    border-radius: 10px;
+    max-width: 75%;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+.user-msg {
+    background: #6a5acd;
+    color: white;
+    border-bottom-right-radius: 2px;
+}
+
+.bot-msg {
+    background: #e8e8e8;
+    color: black;
+    border-bottom-left-radius: 2px;
+}
+
+.input-area {
+    display: flex;
+    border-top: 1px solid #ddd;
+}
+
+.input-area input {
+    flex: 1;
+    padding: 10px 12px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.input-area button {
+    padding: 10px 16px;
+    background: purple;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+.input-area button:hover {
+    background: #5a0080;
+}
+
+.course-area {
+    padding: 10px;
+    text-align: center;
+    background: #fafafa;
+    border-top: 1px solid #eee;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.course-area button {
+    padding: 7px 13px;
+    border: none;
+    background: #6a5acd;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.course-area button:hover {
+    background: #5548b0;
+}
+
+/* COLLEGE INFO AREA */
+.college-info-area {
+    padding: 10px 15px;
+    background: #f9f4ff;
+    border-top: 1px solid #eee;
+    text-align: center;
+}
+
+.website-btn {
+    display: inline-block;
+    padding: 7px 15px;
+    background: purple;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.website-btn:hover {
+    background: #5a0080;
+}
+
+.hostel-info {
+    font-size: 12px;
+    color: #555;
+    margin-top: 5px;
+}
+
+/* ================================
+   COMPARE PAGE
+================================ */
+.compare-wrapper {
+    max-width: 95%;
+    margin: 30px auto;
+    background: white;
+    color: black;
+    border-radius: 12px;
+    padding: 25px 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    overflow-x: auto;
+}
+
+.compare-wrapper h2 {
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 1.4rem;
+}
+
+.compare-wrapper p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    min-width: 500px;
+}
+
+.compare-table th {
+    background: purple;
+    color: white;
+    padding: 10px 8px;
+    text-align: center;
+}
+
+.compare-table td {
+    padding: 8px;
+    border: 1px solid #ddd;
+    text-align: center;
+    vertical-align: top;
+    line-height: 1.6;
+}
+
+.compare-table tr:nth-child(even) {
+    background: #f9f4ff;
+}
+
+.compare-table tr:hover {
+    background: #f0e6ff;
+}
+
+.not-available {
+    color: #ccc;
+    font-size: 18px;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: purple;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-btn:hover {
+    background: #5a0080;
+}
+
+/* ================================
+   PROFILE PAGE
+================================ */
+.profile-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.profile-card {
+    background: white;
+    color: black;
+    border-radius: 15px;
+    padding: 35px 25px;
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.profile-avatar {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.profile-card h2 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.profile-email {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.profile-details {
+    background: #f9f4ff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.profile-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.profile-item:last-child {
+    border-bottom: none;
+}
+
+.profile-item .label {
+    color: #888;
+    font-weight: 600;
+}
+
+.profile-item .value {
+    color: #333;
+}
+
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.profile-btn {
+    display: block;
+    padding: 10px;
+    background: purple;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-btn:hover {
+    background: #5a0080;
+}
+
+.profile-btn.logout {
+    background: #cc0000;
+}
+
+.profile-btn.logout:hover {
+    background: #aa0000;
+}
+
+/* ================================
+   MOBILE RESPONSIVE
+================================ */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .card-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 90%;
+    }
+
+    .chat-wrapper {
+        width: 100%;
+        margin: 10px auto;
+        border-radius: 0;
+    }
+
+    .chat-box {
+        height: 300px;
+    }
+
+    .navbar {
+        padding: 12px 15px;
+    }
+
+    .compare-wrapper {
+        padding: 15px 10px;
+    }
+
+    .profile-card {
+        padding: 25px 15px;
+    }
+
+    .contact input,
+    .contact textarea {
+        width: 95%;
+    }
+}
+/* CHAT HISTORY PAGE */
+.history-wrapper {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 25px 15px;
+}
+
+.history-wrapper h2 {
+    text-align: center;
+    margin-bottom: 5px;
+    font-size: 1.4rem;
+}
+
+.history-wrapper > p {
+    text-align: center;
+    opacity: 0.8;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.history-card {
+    background: white;
+    color: black;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.history-meta {
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.history-msg {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 6px;
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+
+.user-history {
+    background: #6a5acd;
+    color: white;
+}
+
+.bot-history {
+    background: #f0e6ff;
+    color: black;
+}
+
+.no-history {
+    text-align: center;
+    opacity: 0.8;
+    font-size: 14px;
+    margin: 30px 0;
+}

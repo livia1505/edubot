@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduBot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<!-- ================= LOGIN / SIGNUP OVERLAY ================= -->
+<div class="login-overlay">
+    <div class="login-box">
+        <h1>EduBot 🤖</h1>
+        <p>Your AI-powered learning assistant</p>
+
+        <input type="radio" name="tab" id="loginTab" checked>
+        <input type="radio" name="tab" id="signupTab">
+
+        <div class="auth-tabs">
+            <label for="loginTab">Login</label>
+            <label for="signupTab">Sign Up</label>
+        </div>
+
+        <!-- ERROR MESSAGE -->
+        <div id="errorMsg" style="color:red; font-size:14px; margin-bottom:8px; display:none;"></div>
+
+        <!-- LOGIN -->
+        <form class="auth-form login-form" action="/login" method="POST">
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <!-- SIGNUP -->
+       <!-- SIGNUP -->
+<form class="auth-form signup-form" action="/signup" method="POST">
+    <input type="text" name="name" placeholder="Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="password" name="password" placeholder="Password (min 6 characters)" required minlength="6">
+    <input type="password" name="confirm_password" placeholder="Confirm Password" required minlength="6">
+    <button type="submit">Sign Up</button>
+</form>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="logo">EduBot</div>
+    <div class="menu">
+        <a href="/">Home</a>
+        <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+    <h1>Welcome to EduBot 🚀</h1>
+    <p>Your AI learning companion</p>
+    <a href="/edubot" class="btn">Get Started</a>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="features" id="features">
+    <h2>What You Can Do</h2>
+    <div class="card-container">
+        <div class="card" onclick="window.location.href='/edubot'">
+            <h3>🎓 College Information</h3>
+            <p>Explore courses, fees, eligibility and more.</p>
+        </div>
+        <div class="card" onclick="window.location.href='/edubot'">
+            <h3>🤖 Ask EduBot</h3>
+            <p>Chat with AI and get instant answers.</p>
+        </div>
+        <div class="card" onclick="window.location.href='/edubot'">
+            <h3>📋 Admission Guide</h3>
+            <p>Understand eligibility and admission process.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Send us a message</p>
+    <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Message" rows="5"></textarea>
+        <button type="submit">Send</button>
+    </form>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    &copy; 2026 EduBot. All rights reserved.
+</footer>
+
+<!-- ERROR DISPLAY SCRIPT -->
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const error = params.get("error");
+    if (error) {
+        const msg = document.getElementById("errorMsg");
+        msg.textContent = decodeURIComponent(error);
+        msg.style.display = "block";
+    }
+</script>
+
+</body>
+</html>

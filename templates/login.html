@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EduBot Login</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <!-- LOGIN / SIGNUP SECTION -->
+    <div class="auth-container">
+
+        <h1>Welcome to EduBot 🤖</h1>
+        <p>Please login or sign up to continue</p>
+
+        <div class="auth-buttons">
+            <button class="active" id="loginBtn">Login</button>
+            <button id="signupBtn">Sign Up</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="auth-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="password" placeholder="Your Password" required>
+            <a href="index.html"><button type="submit">Login</button></a>
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form id="signupForm" class="auth-form" style="display:none;">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="password" placeholder="Your Password" required>
+            <a href="index.html"><button type="submit">Sign Up</button></a>
+        </form>
+
+    </div>
+
+</body>
+</html>

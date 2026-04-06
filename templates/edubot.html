@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduBot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+    <!-- HEADER -->
+    <div class="chat-header">
+    <div>
+        🤖 EduBot
+        <small>Selected College: {{ college|upper }}</small>
+    </div>
+    <div>
+        <a href="/profile" class="logout-btn">👤 Profile</a>
+        <a href="/compare" class="logout-btn">📊 Compare</a>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+    <!-- COLLEGE SELECT -->
+    <div class="college-select">
+        <form action="/set_college" method="POST">
+            <button name="college" value="asm">ASM</button>
+            <button name="college" value="mit">MIT</button>
+            <button name="college" value="symbiosis">SYMBIOSIS</button>
+            <button name="college" value="fergusson">FERGUSSON</button>
+        </form>
+    </div>
+
+    <!-- CHAT BOX -->
+    <div class="chat-box" id="chatBox">
+        {% for msg in chat %}
+            <div class="msg-row user-row">
+                <div class="msg user-msg">{{ msg.user }}</div>
+                <div class="avatar user-avatar">👤</div>
+            </div>
+            <div class="msg-row bot-row">
+                <div class="avatar bot-avatar">🤖</div>
+                <div class="msg bot-msg">{{ msg.bot }}</div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- INPUT -->
+    <form action="/ask" method="POST" class="input-area">
+        <input type="text" name="question" placeholder="Ask something..." required>
+        <button type="submit">Send</button>
+    </form>
+
+    <!-- COURSE BUTTONS -->
+    <div class="course-area">
+        {% for course in courses %}
+            <form action="/ask" method="POST" style="display:inline;">
+                <input type="hidden" name="question" value="{{ course }}">
+                <button type="submit">{{ course }}</button>
+            </form>
+        {% endfor %}
+    </div>
+<!-- COLLEGE INFO -->
+<div class="college-info-area">
+    <a href="{{ info.website }}" target="_blank" class="website-btn">
+        🌐 Official Website
+    </a>
+    <p class="hostel-info">🏠 {{ info.hostel }}</p>
+</div>
+</div>
+
+</body>
+</html>

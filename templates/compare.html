@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduBot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">EduBot</div>
+    <div class="menu">
+        <a href="/edubot">Chat</a>
+        <a href="/compare">Compare</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="compare-wrapper">
+    <h2>📊 College Comparison</h2>
+    <p>Compare courses, fees and eligibility across all colleges</p>
+
+    <table class="compare-table">
+        <thead>
+            <tr>
+                <th>Course</th>
+                {% for key, name in college_names.items() %}
+                    <th>{{ name }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% set all_courses = [] %}
+            {% for college_key, course_dict in colleges.items() %}
+                {% for course in course_dict %}
+                    {% if course not in all_courses %}
+                        {% set _ = all_courses.append(course) %}
+                    {% endif %}
+                {% endfor %}
+            {% endfor %}
+
+            {% for course in all_courses %}
+            <tr>
+                <td><strong>{{ course }}</strong></td>
+                {% for college_key in college_names %}
+                    <td>
+                        {% if course in colleges[college_key] %}
+                            💰 {{ colleges[college_key][course]['fees'] }}<br>
+                            ⏱ {{ colleges[college_key][course]['duration'] }}<br>
+                            <small>📋 {{ colleges[college_key][course]['eligibility'] }}</small>
+                        {% else %}
+                            <span class="not-available">—</span>
+                        {% endif %}
+                    </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="/edubot" class="back-btn">← Back to Chat</a>
+</div>
+
+</body>
+</html>
